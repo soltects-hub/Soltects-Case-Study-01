@@ -4,3 +4,4 @@ node_modules/
 site/api/submissions.json
 tests/lighthouse-*.html
 .vercel/
+.wrangler/

@@ -1,0 +1,5 @@
+# Cloudflare Workers assets: exclude files that are deployment config/
+# source, not part of the public site, from being served as static
+# assets (mirrors site/.vercelignore's intent for the Vercel deployment).
+wrangler.toml
+worker/

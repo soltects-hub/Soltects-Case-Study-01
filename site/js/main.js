@@ -153,12 +153,16 @@
             if (!res.ok) throw new Error("Request failed");
             return res.json();
           })
-          .then(function () {
+          .then(function (json) {
             form.reset();
             fields.forEach(function (field) { field.setAttribute("data-invalid", "false"); });
             if (status) {
               status.setAttribute("data-state", "success");
-              status.textContent = "Thanks — this is a demo submission for the Soltects case study. In production this would reach Fieldstone's office within minutes.";
+              // Different demo backends disclose their own behavior
+              // accurately (e.g. the Cloudflare Worker deployment stores
+              // nothing at all and says so); this default covers any
+              // backend that doesn't supply its own `message`.
+              status.textContent = (json && json.message) || "Thanks — this is a demo submission for the Soltects case study. In production this would reach Fieldstone's office within minutes.";
             }
           })
           .catch(function () {

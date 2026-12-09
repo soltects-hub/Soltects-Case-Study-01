@@ -66,11 +66,14 @@
           if (!res.ok) throw new Error("Request failed");
           return res.json();
         })
-        .then(function () {
+        .then(function (json) {
           form.reset();
           if (status) {
             status.setAttribute("data-state", "success");
-            status.textContent = "Thanks — this is a demo submission for the Soltects case study. In production this would reach Fieldstone's office within minutes.";
+            // See site/js/main.js's initForms() for why this prefers the
+            // server's own message: different demo backends disclose
+            // their own behavior accurately.
+            status.textContent = (json && json.message) || "Thanks — this is a demo submission for the Soltects case study. In production this would reach Fieldstone's office within minutes.";
           }
           showStep(0);
         })
