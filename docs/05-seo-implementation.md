@@ -40,8 +40,11 @@ real one).
 - `robots.txt` allows all crawling except `/api/` (no reason for a crawler to hit the form
   endpoints, and POST-only routes return 405 to GET anyway).
 - `sitemap.xml` lists all 12 real content pages (not the 404 page).
-- Every real page carries `<meta name="robots" content="index, follow">`; `404.html` carries
-  `noindex, follow`.
+- Every page, including `404.html`, carries `<meta name="robots" content="noindex, follow">`.
+  Fieldstone is a fictional business, so no deployment of this demo should appear in search
+  results. The tag travels with the HTML, so it applies on Vercel, Cloudflare and any other host;
+  the Vercel deployment also sends an `X-Robots-Tag: noindex` header (`site/vercel.json`). The
+  rest of the SEO markup stays in place to show how a real client site would be built.
 
 ## URL structure
 
