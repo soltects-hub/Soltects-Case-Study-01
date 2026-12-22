@@ -11,6 +11,3 @@ api/server.js
 # "start" script for running the dev server) — not needed for the static
 # site or for api/quote.js / api/contact.js, which have zero dependencies.
 api/package.json
-
-# Cloudflare-only headers file (see site/_headers); Vercel uses vercel.json.
-_headers
