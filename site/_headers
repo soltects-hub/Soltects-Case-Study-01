@@ -1,0 +1,7 @@
+# Cloudflare Workers static-assets headers (soltects-case-study-01.soltects.workers.dev).
+# Fieldstone Roofing & Exteriors is a fictional portfolio business, so no
+# deployment of this site should appear in search results. The pages and
+# their SEO markup stay as built; this header only tells search engines not
+# to index this deployment. Vercel sets the same header in vercel.json.
+/*
+  X-Robots-Tag: noindex
